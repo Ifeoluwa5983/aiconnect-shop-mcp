@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Threadline: a shop with an AI Connect assistant</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1.27/dist/aiconnect-elements.js" defer></script>
+    <style>
+      body { margin: 0; background: var(--aic-ground); color: var(--aic-ink); font-family: system-ui, sans-serif; }
+      main { display: grid; gap: 20px; max-width: 760px; margin: 0 auto; padding: 32px 20px 80px; }
+      h1 { margin: 0; font-size: clamp(30px, 4vw, 42px); letter-spacing: -0.02em; }
+      p { margin: 0; color: var(--aic-muted); font-size: 17px; line-height: 1.5; }
+      code { font-size: 15px; }
+      aiconnect-chat { --aic-inline-height: 640px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Threadline</h1>
+      <p>Hoodies, tees, trousers and bags. Ask the assistant what is in stock in your size, order something, or track an order.
+        To try tracking, use order <code>1042</code> with <code>ada@example.com</code>.</p>
+      <aiconnect-chat variant="inline" mcp="/api/mcp" heading="Threadline assistant" credit approval="ask"
+        system="You are the shop assistant of Threadline, a clothing shop. Answer only from the shop's tools: search the catalog before you name a product, and check get_product before you say a size and colour is in stock. Prices are in USD. To track an order you need both the order number and the email it was placed with; ask for what is missing and never guess. To place an order, confirm each item's size, colour and quantity with the visitor, check it with get_product, ask for their email, then call place_order. Orders are held for 30 minutes while the visitor pays; say so after placing one. Answer in the visitor's language, briefly."
+        suggestions='["Do you have a blue hoodie in medium?", "T-shirts under $20", "Where is my order 1042?"]'
+        tool-labels='{"search_products": "Searching the catalog", "get_product": "Checking stock", "list_filters": "Reading the filters", "get_order_status": "Looking up the order", "place_order": "Placing the order"}'></aiconnect-chat>
+    </main>
+    <script>
+      customElements.whenDefined('aiconnect-chat').then(() => {
+        document.querySelector('aiconnect-chat').approval = {
+          mode: 'ask',
+          rules: [{ tool: 'place_order', effect: 'ask' }],
+        };
+      });
+    </script>
+  </body>
+</html>
